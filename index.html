@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121116">
+  <title>Mix Mentorski Kolendowski</title>
+  <link rel="icon" href="snow.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="tracks.js?v=13" defer></script>
+  <script src="rhythm.js?v=13" defer></script>
+  <script src="ripples.js" defer></script>
+  <script src="schedule.js" defer></script>
+  <script src="player.js" defer></script>
+</head>
+<body>
+  <canvas aria-hidden="true"></canvas>
+  <main>
+    <header>
+      <div class="volume">
+        <button id="sync" aria-label="Dołącz do wspólnego słuchania" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="2" fill="currentColor"/>
+            <path d="M7.8 7.8a6 6 0 0 0 0 8.4m8.4 0a6 6 0 0 0 0-8.4M5 5a10 10 0 0 0 0 14m14 0a10 10 0 0 0 0-14"/>
+          </svg>
+          sync <span id="countdown" title="Do następnego utworu"></span>
+        </button>
+        <button id="mute" aria-label="Wycisz">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 4 5.5 9H2v6h3.5l5.5 5z"/>
+            <path class="sound" d="M15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/>
+            <path class="silent" d="m16 9 6 6m-6 0 6-6"/>
+          </svg>
+        </button>
+        <input type="range" id="volume" aria-label="Głośność" min="0" max="100" value="75">
+      </div>
+    </header>
+
+    <div class="scene" aria-hidden="true"></div>
+
+    <audio preload="metadata"></audio>
+    <div class="controls">
+      <button id="shuffle" aria-label="Odtwarzanie losowe" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2c2.2 0 3.8-1.5 5.1-3.5m3.8-5C15.2 7.5 16.8 6 19 6h2m-3-3 3 3-3 3"/>
+        </svg>
+      </button>
+      <button id="prev" aria-label="Poprzedni utwór">
+        <svg class="filled" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 5v14M19 5 8 12l11 7z"/>
+        </svg>
+      </button>
+      <button id="play" aria-label="Odtwórz">
+        <svg class="filled" viewBox="0 0 24 24" aria-hidden="true">
+          <path class="triangle" d="M6.8 4.4v15.2L19.5 12z"/>
+          <path class="pause" d="M6 5h3v14H6zM15 5h3v14h-3z"/>
+        </svg>
+      </button>
+      <button id="next" aria-label="Następny utwór">
+        <svg class="filled" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M19 5v14M5 5l11 7-11 7z"/>
+        </svg>
+      </button>
+      <button id="repeat" aria-label="Powtarzaj listę" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 11V9a4 4 0 0 1 4-4h13m-3-3 3 3-3 3M21 13v2a4 4 0 0 1-4 4H4m3 3-3-3 3-3"/>
+        </svg>
+      </button>
+    </div>
+    <div class="timeline">
+      <span id="elapsed">0:00</span>
+      <input type="range" id="seek" aria-label="Pozycja w utworze" min="0" value="0" step="0.1">
+      <span id="duration"></span>
+    </div>
+    <p role="alert" hidden></p>
+    <ol aria-label="Utwory"></ol>
+  </main>
+</body>
+</html>
