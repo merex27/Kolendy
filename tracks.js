@@ -11,5 +11,8 @@ const tracks = [
   { file: "206. Subsaharyjska kolęda.mp3", seconds: 318 },
   { file: "208. Szachowe święta.mp3", seconds: 188.4 },
   { file: "212. Mentor i magia świąt.mp3", seconds: 83.16 },
-  { file: "Optymalna Kolęda Mentorowa.mp3", seconds: 396.407 },
+  { file: "223. Optymalna Kolęda Mentorowa.mp3", seconds: 396.407 },
+  { file: "228. Szachowa kolęda.mp3", seconds: 210 },
+  { file: "229. Piękna kolęda.mp3", seconds: 112.374 },
+  { file: "231. Mikołaj przynosi Elo.mp3", seconds: 221.16 },
 ];
